@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Grounded RAG Assistant
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="hero">
+
+        <div class="logo">
+            🤖
+        </div>
+
+        <h1>
+            Grounded RAG Assistant
+        </h1>
+
+        <p>
+            Ask questions from company documents stored in AWS S3
+        </p>
+
+    </div>
+
+    <div class="search-box">
+
+        <input
+            id="question"
+            type="text"
+            placeholder="Ask a question..."
+        >
+
+        <button onclick="askQuestion()">
+            Ask
+        </button>
+
+    </div>
+
+    <div id="chat-container">
+
+    </div>
+
+</div>
+
+<!-- Citation Modal -->
+
+<div
+    id="citation-modal"
+    class="modal"
+>
+
+    <div class="modal-content">
+
+        <span
+            class="close"
+            onclick="closeCitation()"
+        >
+            ×
+        </span>
+
+        <h2>
+            Citation Details
+        </h2>
+
+        <hr>
+
+        <br>
+
+        <p>
+            <strong>Source :</strong>
+            <span id="modal-source"></span>
+        </p>
+
+        <br>
+
+        <p>
+            <strong>Page :</strong>
+            <span id="modal-page"></span>
+        </p>
+
+        <br>
+
+        <h3>
+            Evidence
+        </h3>
+
+        <div
+            id="modal-snippet"
+            class="snippet"
+        >
+        </div>
+
+        <br>
+
+        <a
+            id="open-document"
+            target="_blank"
+            class="pdf-btn"
+        >
+            Open Original PDF
+        </a>
+
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+
+</html>
